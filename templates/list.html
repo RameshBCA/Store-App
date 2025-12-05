@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>All Inventory Items</h2>
+
+<!-- Search Bar -->
+<form method="get" class="d-flex mb-4">
+    <input type="text" name="search" class="form-control me-2" 
+           placeholder="Search Item by Name"
+           value="{{ search }}">
+    <button class="btn btn-primary">Search</button>
+</form>
+
+<table class="table table-striped shadow-sm">
+  <thead class="table-dark">
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Qty</th>
+      <th>Price</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+{% for item in items.items %}
+<tr>
+  <td>{{ item.id }}</td>
+  <td>{{ item.name }}</td>
+
+  <td
+    {% if item.qty < 5 %}
+      style="color:red !important; font-weight:bold !important;"
+    {% endif %}
+  >
+    {{ item.qty }}
+  </td>
+
+  <td>{{ item.price }}</td>
+
+  <td>
+    <a href="/edit/{{ item.id }}" class="btn btn-warning btn-sm me-1">Edit</a>
+    <a href="/delete/{{ item.id }}" class="btn btn-danger btn-sm">Delete</a>
+  </td>
+</tr>
+{% endfor %}
+</tbody>
+
+</table>
+
+<!-- Pagination Controls -->
+<div class="d-flex justify-content-center mt-3">
+
+  {% if items.has_prev %}
+    <a class="btn btn-secondary me-2"
+       href="?page={{ items.prev_num }}&search={{ search }}">Previous</a>
+  {% endif %}
+
+  <span class="btn btn-light border mx-2 disabled">
+    Page {{ items.page }} of {{ items.pages }}
+  </span>
+
+  {% if items.has_next %}
+    <a class="btn btn-secondary ms-2"
+       href="?page={{ items.next_num }}&search={{ search }}">Next</a>
+  {% endif %}
+
+</div>
+
+<div class="text-center mt-4">
+  <a href="/export" class="btn btn-success btn-lg">Download Excel Report</a>
+</div>
+
+
+{% if not items.items %}
+ <p class="text-center mt-5 text-secondary">No items found</p>
+{% endif %}
+
+{% endblock %}
+
+
